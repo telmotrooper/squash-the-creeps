@@ -39,6 +39,10 @@ func change_scene(scene_path: String) -> void:
 	if fade_available():
 		fade_out()
 		await faded_out
+		fade.show_loading_indicator()
+		if DisplayServer.get_name() != "headless" and RenderingServer.render_loop_enabled:
+			await RenderingServer.frame_post_draw
+			await get_tree().process_frame
 
 	while ResourceLoader.load_threaded_get_status(loading_scene) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await get_tree().process_frame
