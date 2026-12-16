@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://cs1n50is125v"]
 
-[ext_resource type="Shader" uid="uid://cgldo3caewf7p" path="res://props/checkpoint_flag/flag_2.gdshader" id="1_vp01k"]
+[ext_resource type="Shader" uid="uid://dj08im61o7svw" path="res://props/checkpoint_flag/flag.gdshader" id="1_vp01k"]
 
 [sub_resource type="FastNoiseLite" id="1"]
 
@@ -15,4 +15,5 @@ shader_parameter/wave_size = 1.0
 shader_parameter/face_distortion = 0.5
 shader_parameter/time_scale = Vector2(0.3, 0)
 shader_parameter/uv_offset_scale = Vector2(-0.2, -0.1)
+shader_parameter/red_amount = 10.0
 shader_parameter/uv_offset_texture = SubResource("2")

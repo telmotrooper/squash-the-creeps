@@ -11,6 +11,8 @@ func _ready() -> void:
 	GameState.upgrades["body_slam"] = Configuration.get_value("debug", "body_slam")
 
 func pause() -> void:
+	if SceneLoader.is_warming_up():
+		return
 	get_tree().paused = not get_tree().paused
 	visible = get_tree().paused
 	if visible:
@@ -26,7 +28,7 @@ func _input(event: InputEvent) -> void:
 	if not get_parent().visible:
 		return
 	
-	if event.is_action_pressed("pause"):
+	if event.is_action_pressed("pause") and not SceneLoader.is_warming_up():
 		if $PauseMenu.visible:
 			pause()
 		else:

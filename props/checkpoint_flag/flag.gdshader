@@ -5,6 +5,7 @@ uniform float wave_size = 1.0;
 uniform float face_distortion = 0.5;
 uniform vec2 time_scale = vec2(0.3, 0.0);
 uniform vec2 uv_offset_scale = vec2(-0.2, -0.1);
+uniform float red_amount = 0.0;
 
 uniform sampler2D uv_offset_texture : hint_default_black; 
 
@@ -34,6 +35,6 @@ void fragment(){
 	base_uv_offset += TIME * time_scale;
 	float noise = texture(uv_offset_texture, base_uv_offset).r;
 	
-	ALBEDO = vec3(0.0, noise, 1.0 - noise); //Display noise. Blue for valleys, green for peaks
+	ALBEDO = vec3(red_amount, noise, 1.0 - noise); //Display noise. Blue for valleys, green for peaks
 	//ALBEDO = vec3(1.0 - UV.x, 0.0, UV.x); //Display dampening. Red is full dampening, blue is none
 }
